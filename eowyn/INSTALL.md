@@ -10,72 +10,7 @@ See install\_stage3.rst
 
 ## Put RPI firmware into the boot partition
 
-Mount the boot partition in the hosts /boot mount point...
-
-> mount /dev/sdc1 /boot
-
-Triple check you have mounted the right /boot as you don't want to distroy the host's boot!
-
-> emerge --ask sys-boot/raspberrypi-firmware
-> umount /boot
-
-## Build the kernel
-
-Create & chroot to gentoo environment on PC (if not already using Gentoo)
-
-See NON\_GENTOO\_PC.md for setting up Gentoo build env
-
-If not already done, install cross compiler;
-
-> emerge sys-devel/crossdev  
-> emerge app-eselect/eselect-repository  
-> eselect repository create crossdev  
-> crossdev -S -t armv7a-unknown-linux-gnueabihf
-
-Get the linux source files:
-
-> emerge sys-kernel/raspberrypi-sources
-
-Source will end up in /usr/src/linux-xxx-yyy-zzz so perhaps make a symbolic link to a generic folder linux-rpi
-
-> cd /usr/src/linux-rpi
-
-Get the config from https://github.com/peter1010/My-Gentoo-Stuff/eowyn/Kernel/build
-
-> make ARCH=arm bcm2709\_defconfig  
-> scripts/kconfig/merge\_config.sh /xxx/my\_rpi3\_defconfig
-
-Build the kernel with the cross-compiler:
-
-> make ARCH=arm CROSS\_COMPILE=armv7a-unknown-linux-gnueabihf- oldconfig  
-> make ARCH=arm CROSS\_COMPILE=armv7a-unknown-linux-gnueabihf- -j1  
-> make ARCH=arm CROSS\_COMPILE=armv7a-unknown-linux-gnueabihf- modules\_install INSTALL\_MOD\_PATH=/mnt/rpi/  
-
-Check /mnt/rpi/lib/modules/ contains the modules.
-
-Mount the boot partition, again, but this time somewhere safer that before.
-
-> mount /dev/sdc1 /mnt/rpi/boot  
-> cp arch/arm/boot/Image /mnt/rpi/boot/kernel.img  
-> cp arch/arm/boot/dts/\*.dtb /mnt/rpi/boot/  
-> mkdir /mnt/rpi/boot/overlays  
-> cp arch/arm/boot/dts/overlays/\* /mnt/rpi/boot/overlays/
-
-
-Edit /mnt/rpi/boot/cmdline.txt (ls -al will find a saved version)
-
-    Add audit=0 selinux=0
-    change root=/dev/mmcblk0p2
-    Add net.ifnames=0
-
-Note: net.ifnames=0 means the first network interface found will be called eth0, and so on
-
-Edit /mnt/rpi/boot/config.txt
-
-    dtparam=audio=off
-    dtoverlay=vc4-kms-v3d
-    dtoverlay=disable-bt
-    dtoverlay=disable-wifi
+see install\_rpi\_firmware.rst
 
 ## Tweaks ready to boot nicely
 
