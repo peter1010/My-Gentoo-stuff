@@ -116,28 +116,6 @@ Create users
 > useradd -m -g users -G wheel peter  
 > passwd peter
 
-Temporary set up wpa\_supplicant
-
-> vi /etc/wpa\_supplicant/wpa\_supplicant.conf
-
-Add Network
-
-    ctrl_interface=/var/run/wpa_supplicant
-    update_config=1
-
-    network={
-        scan_ssid=1
-        key_mgmt=WPA-PSK
-        psk="******"
-       ssid="*****"
-    }
-
-replace "*****" with appropriate values
-
-Run wpa_supplicant service::
-
-> rc-service wpa\_supplicant start  
-
 No dhcp so use ifconfig and iproute
 
 > ifconfig **** 192.168.11.99/24  
@@ -180,7 +158,6 @@ Install & configure dhcpcd, see dhcpcd.rst
 
 emerge "base" packages I like
 
-> $emerge app-misc/screen<br>
 > $emerge app-portage/gentoolkit
 
 > $emerge app-editors/vim<br>
@@ -190,8 +167,6 @@ emerge "base" packages I like
 > emerge app-admin/sudo<br>
 
 See adjtimex & NTP for time
-
-> emerge sysklogd
 
 Set root password
 

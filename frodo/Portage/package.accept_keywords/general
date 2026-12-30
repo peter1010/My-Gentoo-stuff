@@ -7,7 +7,7 @@
 
 =app-misc/khal-0.13.0 ~*
 
-=games-strategy/wesnoth-1.18.5 ~*
+games-strategy/wesnoth ~*
 
 net-analyzer/ookla-speedtest **
 
@@ -25,3 +25,5 @@ sys-kernel/raspberrypi-sources *
 net-analyzer/termshark **
 net-mail/isync **
 net-misc/rclone **
+
+app-admin/bitwarden-cli-bin ~amd64

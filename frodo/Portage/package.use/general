@@ -1,15 +1,17 @@
 app-accessibility/at-spi2-core -X
-app-admin/sudo -sendmail offensive
-app-admin/rsyslog -gcrypt
+app-admin/rsyslog -gcrypt -ssl -openssl -uuid
+app-admin/sudo -sendmail -ssl offensive
 app-crypt/gnupg smartcard usb
 app-crypt/pinentry
 app-crypt/gcr -X gtk
-app-editors/vim python -crypt -lua -X
+app-editors/nano -spell
+app-editors/vim python -crypt -lua -X -perl
 app-editors/gvim python -crypt -lua -clientserver
 app-text/poppler cairo -introspection
 app-text/texlive -X graphics extra png
 app-text/texlive-core -X
 app-text/xmlto text
+dev-lang/perl minimal
 dev-lang/python tk
 dev-lang/tk truetype
 dev-lang/rust rustfmt
@@ -19,10 +21,11 @@ dev-libs/efl -elogind -gstreamer -sound -pdf -system-lz4
 dev-libs/libdbusmenu gtk3 -introspection
 dev-libs/libunibreak -man
 dev-libs/openssl fips
+dev-perl/* minimal
 dev-python/pillow tiff webp
 dev-python/pyopengl tk
-dev-qt/qtbase opengl -X -cups -network -dbus 
-dev-qt/qttools opengl -assistant -linguist -qdbus -widgets
+dev-qt/qtbase opengl -X -cups network -dbus wayland -widgets
+dev-qt/qttools opengl -assistant linguist -qdbus -widgets
 dev-vcs/git -perl tk -webdav
 gui-apps/waybar network tray
 gui-libs/gtk -cups -X
@@ -45,6 +48,7 @@ media-libs/tiff jpeg
 media-plugins/alsa-plugins pulseaudio -mix -usb_stream
 media-sound/pulseaudio-daemon -X -alsa -alsa-plugin -udev -asyncns -dbus -webrtc-aec -ssl -orc -elogind -glib -gdbm
 media-video/motion ffmpeg mmal
+net-analyzer/wireshark -sharkd -gui 
 net-dns/avahi python -introspection
 net-dns/unbound -http2 dnscrypt
 net-libs/libdom xml
@@ -57,6 +61,7 @@ sys-apps/busybox -pam
 sys-apps/smartmontools -daemon -update-drivedb
 sys-auth/seatd server -elogind
 sys-boot/grub truetype -themes
+sys-kernel/linux-firmware savedconfig
 sys-libs/zlib minizip
 sys-process/psmisc -X
 www-client/chromium -X -hangouts
@@ -65,3 +70,4 @@ x11-libs/gdk-pixbuf jpeg
 x11-libs/libva opengl
 x11-libs/motif xft
 x11-libs/vte -crypt
+x11-libs/xdg-utils -perl
